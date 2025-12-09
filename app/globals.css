@@ -8,8 +8,66 @@
 /* biome-ignore lint/suspicious/noUnknownAtRules: this rule is imported from whop */
 @config '../tailwind.config.ts';
 
+/* Prevent flash of wrong theme */
+html {
+	color-scheme: light dark;
+}
+
 body {
 	background: var(--background);
 	color: var(--foreground);
 	font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Theme color variables */
+@layer base {
+	:root {
+		--bg-primary: 255 255 255;
+		--bg-secondary: 248 249 250;
+		--bg-tertiary: 243 244 246;
+		--border-primary: 229 231 235;
+		--text-primary: 31 41 55;
+		--text-secondary: 107 114 128;
+		--text-tertiary: 156 163 175;
+	}
+
+	.dark {
+		--bg-primary: 10 10 10;
+		--bg-secondary: 26 26 26;
+		--bg-tertiary: 31 31 31;
+		--border-primary: 42 42 42;
+		--text-primary: 229 229 229;
+		--text-secondary: 136 136 136;
+		--text-tertiary: 102 102 102;
+	}
+}
+
+@keyframes page-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.page-fade-in {
+	animation: page-fade-in 0.25s ease-out;
+}
+
+@keyframes modal-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.modal-fade-in {
+	animation: modal-fade-in 0.22s ease-out;
 }

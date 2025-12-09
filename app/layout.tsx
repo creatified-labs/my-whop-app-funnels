@@ -1,6 +1,7 @@
 import { WhopApp } from "@whop/react/components";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { AppProviders } from "@/components/AppProviders";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,8 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	title: "Whop App",
-	description: "My Whop App",
+	title: "FunnelFlow – Landing Page Builder",
+	description:
+		"Build high-converting landing page funnels with video, timers, and analytics using FunnelFlow on Whop.",
 };
 
 export default function RootLayout({
@@ -27,8 +29,11 @@ export default function RootLayout({
 		<html lang="en" suppressHydrationWarning>
 			<body
 				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+				suppressHydrationWarning
 			>
-				<WhopApp>{children}</WhopApp>
+				<WhopApp>
+					<AppProviders>{children}</AppProviders>
+				</WhopApp>
 			</body>
 		</html>
 	);

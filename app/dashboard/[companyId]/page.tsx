@@ -1,60 +1,53 @@
-import { Button } from "@whop/react/components";
 import { headers } from "next/headers";
-import Link from "next/link";
 import { whopsdk } from "@/lib/whop-sdk";
+import Navigation from "@/components/Navigation";
+import TemplateCards from "@/components/TemplateCards";
+import PagesTable from "@/components/PagesTable";
 
-export default async function DashboardPage({
-	params,
-}: {
+type DashboardPageProps = {
 	params: Promise<{ companyId: string }>;
-}) {
+};
+
+export default async function DashboardPage({ params }: DashboardPageProps) {
 	const { companyId } = await params;
-	// Ensure the user is logged in on whop.
+	// Ensure the user is logged in on Whop.
 	const { userId } = await whopsdk.verifyUserToken(await headers());
 
-	// Fetch the neccessary data we want from whop.
-	const [company, user, access] = await Promise.all([
+	// Optionally fetch company & user data – useful for future personalization.
+	const [company, user] = await Promise.all([
 		whopsdk.companies.retrieve(companyId),
 		whopsdk.users.retrieve(userId),
-		whopsdk.users.checkAccess(companyId, { id: userId }),
 	]);
 
 	const displayName = user.name || `@${user.username}`;
+	const companyName = (company as any).title || "Your workspace";
 
 	return (
-		<div className="flex flex-col p-8 gap-4">
-			<div className="flex justify-between items-center gap-4">
-				<h1 className="text-9">
-					Hi <strong>{displayName}</strong>!
-				</h1>
-				<Link href="https://docs.whop.com/apps" target="_blank">
-					<Button variant="classic" className="w-full" size="3">
-						Developer Docs
-					</Button>
-				</Link>
-			</div>
+		<div className="page-fade-in min-h-screen bg-white text-gray-900 dark:bg-[#050505] dark:text-zinc-100">
+			<Navigation />
 
-			<p className="text-3 text-gray-10">
-				Welcome to you whop app! Replace this template with your own app. To
-				get you started, here's some helpful data you can fetch from whop.
-			</p>
+			<main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+				<section className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+					<div>
+						<h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+							Landing Pages for {companyName}
+						</h1>
+						<p className="mt-1 text-sm text-gray-500 dark:text-zinc-400">
+							Hi {displayName}, build and manage your funnels here.
+						</p>
+					</div>
 
-			<h3 className="text-6 font-bold">Company data</h3>
-			<JsonViewer data={company} />
+					<button
+						type="button"
+						className="inline-flex items-center justify-center rounded-full bg-[#4c6fff] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#3f58d6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#4c6fff] focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#050505]"
+					>
+						New page
+					</button>
+				</section>
 
-			<h3 className="text-6 font-bold">User data</h3>
-			<JsonViewer data={user} />
-
-			<h3 className="text-6 font-bold">Access data</h3>
-			<JsonViewer data={access} />
+				<TemplateCards />
+				<PagesTable />
+			</main>
 		</div>
-	);
-}
-
-function JsonViewer({ data }: { data: any }) {
-	return (
-		<pre className="text-2 border border-gray-a4 rounded-lg p-4 bg-gray-a2 max-h-72 overflow-y-auto">
-			<code className="text-gray-10">{JSON.stringify(data, null, 2)}</code>
-		</pre>
 	);
 }
